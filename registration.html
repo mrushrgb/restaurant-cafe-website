@@ -1,1 +1,65 @@
+<main>
+  <section class="banner">
+    <h1>Book a Table at Spice Garden</h1>
+    <p>Authentic Indian Flavours, Made with Love</p>
+  </section>
 
+  <div class="card-container">
+    <div class="card">
+      <h3>10% Off on Weekdays</h3>
+      <p>Book a table from Monday to Friday and enjoy 10% off.</p>
+    </div>
+    <div class="card">
+      <h3>Opening Hours</h3>
+      <p>Monday - Sunday, 11:00 AM - 11:00 PM</p>
+    </div>
+  </div>
+
+  <div class="form-box">
+    <h2>Reservation Form</h2>
+    <form id="bookingForm">
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone" placeholder="Enter your phone number" pattern="[0-9+ ]{10,15}" required>
+
+      <label for="date">Date</label>
+      <input type="date" id="date" required>
+
+      <label for="time">Time</label>
+      <input type="time" id="time" min="11:00" max="23:00" required>
+
+      <label for="guests">No. of Guests</label>
+      <input type="number" id="guests" min="1" max="20" placeholder="Number of guests" required>
+
+      <label for="food">Food Preference</label>
+      <select id="food" required>
+        <option value="">Select</option>
+        <option>Veg</option>
+        <option>Non-veg</option>
+      </select>
+
+      <button type="submit" class="btn">Book Table</button>
+    </form>
+    <p id="successMsg"></p>
+  </div>
+
+  <script>
+    document.getElementById("date").min = new Date().toISOString().split("T")[0];
+
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var day = new Date(document.getElementById("date").value).getDay();
+      var msg = "Table booked successfully!";
+      if (day >= 1 && day <= 5) {
+        msg += " Your 10% weekday offer is applied.";
+      }
+      document.getElementById("successMsg").textContent = msg;
+      this.reset();
+    });
+  </script>
+</main>
