@@ -5,6 +5,103 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home | Spice Garden</title>
   <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .slider {
+      position: relative;
+      height: 420px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+      .slide {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-color: var(--red);
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 1;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .slide-content {
+      position: relative;
+      color: var(--white);
+      padding: 20px;
+    }
+
+    .slide-content h1 {
+      color: var(--gold);
+      font-size: 44px;
+    }
+
+    .slide-content p {
+      font-size: 18px;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.4);
+      color: var(--white);
+      border: none;
+      font-size: 26px;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .slider-btn:hover {
+      background: var(--orange);
+    }
+
+    .prev { left: 15px; }
+    .next { right: 15px; }
+
+    .dots {
+      position: absolute;
+      bottom: 15px;
+      width: 100%;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin: 0 5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.6);
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: var(--gold);
+    }
+  </style>
 </head>
 <body>
 
@@ -26,8 +123,102 @@
     </ul>
   </nav>
 
-  <!-- MAIN: write your page content here -->
+  <!-- MAIN: Home page content -->
   <main>
+
+    <div class="slider">
+
+      <div class="slide active" style="background-image: url('images/slide1.jpg');">
+        <div class="slide-content">
+          <h1>Welcome to Spice Garden</h1>
+          <p>Authentic Indian Flavours, Made with Love</p>
+          <a href="services.html" class="btn">View Our Menu</a>
+        </div>
+      </div>
+
+      <div class="slide" style="background-image: url('images/slide2.jpg');">
+        <div class="slide-content">
+          <h1>Refreshing Indian Drinks</h1>
+          <p>Mango Lassi, Masala Chai and more</p>
+          <a href="services.html" class="btn">See Our Drinks</a>
+        </div>
+      </div>
+
+      <div class="slide" style="background-image: url('images/slide3.jpg');">
+        <div class="slide-content">
+          <h1>Perfect for Family Dining</h1>
+          <p>Celebrate special moments with us</p>
+          <a href="registration.html" class="btn">Book a Table</a>
+        </div>
+      </div>
+
+      <button type="button" class="slider-btn prev">&#10094;</button>
+      <button type="button" class="slider-btn next">&#10095;</button>
+
+      <div class="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+    </div>
+
+    <h2>Why Choose Us</h2>
+    <div class="card-container">
+      <div class="card">
+        <h3>🍛 Authentic Recipes</h3>
+        <p>Traditional dishes from North and South India, cooked the way they should be.</p>
+      </div>
+      <div class="card">
+        <h3>🌶️ Fresh Spices</h3>
+        <p>We grind our own spices every day for rich, bold flavours.</p>
+      </div>
+      <div class="card">
+        <h3>👨‍👩‍👧 Family Dining</h3>
+        <p>A warm, friendly space for families, friends and celebrations.</p>
+      </div>
+    </div>
+
+    <h2>Chef's Special</h2>
+    <div class="card-container">
+      <div class="card">
+        <h3>Hyderabadi Chicken Biryani – ₹320</h3>
+        <p>Fragrant basmati rice slow-cooked with tender chicken, saffron and whole spices. Served with raita and salan.</p>
+        <a href="registration.html" class="btn">Book a Table</a>
+      </div>
+    </div>
+
+    <script>
+      let current = 0;
+      const slides = document.querySelectorAll(".slide");
+      const dots = document.querySelectorAll(".dot");
+
+      function showSlide(n) {
+        slides[current].classList.remove("active");
+        dots[current].classList.remove("active");
+        current = (n + slides.length) % slides.length;
+        slides[current].classList.add("active");
+        dots[current].classList.add("active");
+      }
+
+      document.querySelector(".next").addEventListener("click", function () {
+        showSlide(current + 1);
+      });
+
+      document.querySelector(".prev").addEventListener("click", function () {
+        showSlide(current - 1);
+      });
+
+      dots.forEach(function (dot, i) {
+        dot.addEventListener("click", function () {
+          showSlide(i);
+        });
+      });
+
+      setInterval(function () {
+        showSlide(current + 1);
+      }, 4000);
+    </script>
 
   </main>
 
