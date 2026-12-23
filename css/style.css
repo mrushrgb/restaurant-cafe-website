@@ -1,3 +1,15 @@
+/* ===== SPICE GARDEN – SHARED DESIGN (do not edit) ===== */
+
+:root {
+  --red: #8b1a1a;
+  --dark-red: #6b1010;
+  --orange: #e67e22;
+  --gold: #f4c430;
+  --cream: #fff8ee;
+  --light: #fdeedd;
+  --dark: #333333;
+  --white: #ffffff;
+}
 
 * {
   margin: 0;
@@ -7,46 +19,230 @@
 
 body {
   font-family: Arial, sans-serif;
-  background-color: #fdf6ec;
-  color: #333;
+  background-color: var(--cream);
+  color: var(--dark);
+  line-height: 1.6;
 }
 
+/* ---------- Navbar & Logo ---------- */
 nav {
-  background-color: #6f4e37;
-  padding: 15px 30px;
+  background-color: var(--red);
+  padding: 12px 30px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  border-bottom: 4px solid var(--gold);
 }
 
-nav .logo {
-  color: #fff;
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo img {
+  width: 55px;
+  height: 55px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo-spice {
+  color: var(--gold);
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.logo-garden {
+  color: var(--white);
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.logo-tagline {
+  color: var(--light);
+  font-size: 11px;
+  letter-spacing: 1px;
 }
 
 nav ul {
   list-style: none;
   display: flex;
-  gap: 20px;
+  gap: 22px;
+  flex-wrap: wrap;
 }
 
-nav a {
-  color: #fff;
+nav ul a {
+  color: var(--white);
   text-decoration: none;
   font-weight: bold;
 }
 
-nav a:hover {
-  color: #f4c430;
+nav ul a:hover {
+  color: var(--gold);
 }
 
+/* ---------- Main area ---------- */
 main {
   min-height: 70vh;
   padding: 40px 30px;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
-footer {
-  background-color: #6f4e37;
-  color: #fff;
+h1 {
+  color: var(--red);
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+h2 {
+  color: var(--red);
+  font-size: 26px;
+  margin: 30px 0 15px;
+}
+
+h3 {
+  color: var(--orange);
+  margin-bottom: 10px;
+}
+
+p {
+  margin-bottom: 12px;
+}
+
+/* ---------- Banner ---------- */
+.banner {
+  background: linear-gradient(135deg, var(--red), var(--orange));
+  color: var(--white);
   text-align: center;
-  padding: 15px;
+  padding: 60px 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+.banner h1 {
+  color: var(--gold);
+  font-size: 40px;
+}
+
+.banner p {
+  font-size: 18px;
+}
+
+/* ---------- Cards ---------- */
+.card-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background-color: var(--white);
+  flex: 1;
+  min-width: 250px;
+  padding: 20px;
+  border-radius: 12px;
+  border-top: 5px solid var(--orange);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  background-color: var(--orange);
+  color: var(--white);
+  padding: 10px 25px;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  background-color: var(--red);
+}
+
+/* ---------- Forms ---------- */
+.form-box {
+  background-color: var(--white);
+  max-width: 500px;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form-box label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.form-box input,
+.form-box select,
+.form-box textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+/* ---------- Menu table ---------- */
+.menu-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--white);
+  margin-bottom: 20px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.menu-table th {
+  background-color: var(--red);
+  color: var(--white);
+  padding: 12px;
+  text-align: left;
+}
+
+.menu-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.menu-table tr:hover {
+  background-color: var(--light);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background-color: var(--dark-red);
+  color: var(--white);
+  text-align: center;
+  padding: 20px;
+  border-top: 4px solid var(--gold);
+}
+
+footer p {
+  margin-bottom: 5px;
+}
+
+footer .footer-small {
+  font-size: 13px;
+  color: var(--light);
 }
